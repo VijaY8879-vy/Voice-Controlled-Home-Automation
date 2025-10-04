@@ -1,0 +1,39 @@
+#include <SoftwareSerial.h>
+
+SoftwareSerial BTSerial(10, 11); // RX, TX
+char command;
+int led1 = 8;  // Simulated appliance 1 (e.g., Light)
+int led2 = 9;  // Simulated appliance 2 (e.g., Fan)
+
+void setup() {
+  pinMode(led1, OUTPUT);
+  pinMode(led2, OUTPUT);
+  BTSerial.begin(9600);   // Bluetooth module baud rate
+  Serial.begin(9600);
+  Serial.println("Voice Controlled Home Automation Ready");
+}
+
+void loop() {
+  if (BTSerial.available()) {
+    command = BTSerial.read();
+    Serial.print("Command received: ");
+    Serial.println(command);
+    
+    if (command == '1') {
+      digitalWrite(led1, HIGH); // Turn ON appliance 1
+      Serial.println("Appliance 1 ON");
+    } 
+    else if (command == '0') {
+      digitalWrite(led1, LOW);  // Turn OFF appliance 1
+      Serial.println("Appliance 1 OFF");
+    } 
+    else if (command == '3') {
+      digitalWrite(led2, HIGH); // Turn ON appliance 2
+      Serial.println("Appliance 2 ON");
+    } 
+    else if (command == '2') {
+      digitalWrite(led2, LOW);  // Turn OFF appliance 2
+      Serial.println("Appliance 2 OFF");
+    }
+  }
+}
